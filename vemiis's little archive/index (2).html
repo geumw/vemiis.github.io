@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vemiis's little archive ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #f8f7f5;
+    --paper: #ffffff;
+    --text: #505957;
+    --muted: #A0A8A7;
+    --accent: #B9CFC8;
+    --line: #eae5eb;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 25px;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Comfortaa', sans-serif;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: .3s;
+}
+
+/* HEADER */
+
+header {
+    text-align: center;
+    padding: 65px 15px 25px;
+}
+
+.header-symbol {
+    color: var(--accent);
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(35px, 8vw, 55px);
+    font-weight: 500;
+    letter-spacing: 4px;
+}
+
+header p {
+    color: var(--muted);
+    margin-top: 10px;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.container {
+    width: min(850px, 90%);
+    margin: auto;
+}
+
+/* GIF */
+
+.gif-section {
+    position: relative;
+    overflow: hidden;
+    border-radius: 3px;
+}
+
+.main-gif {
+    display: block;
+    width: 100%;
+    max-height: 350px;
+    object-fit: cover;
+    position: relative;
+    z-index: 1;
+}
+
+.gif-caption {
+    color: var(--muted);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    margin-top: 12px;
+}
+
+/* DESCRIPTION WINDOW */
+
+.description-window {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 25px 30px;
+    text-align: center;
+    margin: 30px 0 65px;
+    border-radius: 3px;
+}
+
+.description-window h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.description-window p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 2;
+}
+
+/* FLOATING GALLERY */
+
+.floating-section {
+    margin: 35px 0 75px;
+}
+
+.floating-gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 35px 20px;
+    justify-items: center;
+}
+
+.float-item {
+    width: 100%;
+    max-width: 155px;
+    text-align: center;
+    animation: floating 3.5s ease-in-out infinite;
+}
+
+.float-item:nth-child(2) { animation-delay: .4s; }
+.float-item:nth-child(3) { animation-delay: .8s; }
+.float-item:nth-child(4) { animation-delay: 1.2s; }
+.float-item:nth-child(5) { animation-delay: .6s; }
+.float-item:nth-child(6) { animation-delay: 1s; }
+.float-item:nth-child(7) { animation-delay: 1.4s; }
+.float-item:nth-child(8) { animation-delay: 1.8s; }
+
+.float-image {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    border-radius: 3px;
+    box-shadow: 0 8px 25px #00000012;
+    transition: .4s ease;
+}
+
+.float-item:hover .float-image {
+    transform: translateY(-12px) scale(1.05);
+    box-shadow: 0 15px 30px #00000020;
+}
+
+.float-link {
+    display: block;
+    margin-top: 12px;
+    color: #a58eae;
+    font-size: 11px;
+    letter-spacing: 1px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 6px;
+}
+
+.float-link:hover {
+    color: #65506e;
+}
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+/* PROFILES */
+
+.profiles-section {
+    padding: 40px 0 70px;
+    border-top: 1px solid var(--line);
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-title h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    font-weight: 500;
+    letter-spacing: 2px;
+}
+
+.section-title span {
+    display: block;
+    color: var(--accent);
+    font-size: 15px;
+    margin-top: 5px;
+}
+
+.profiles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+}
+
+.profile-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 12px;
+    cursor: pointer;
+    text-align: center;
+    transition: .3s;
+}
+
+.profile-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px #0000000c;
+}
+
+.profile-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.profile-card h3 {
+    margin-top: 13px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.profile-card p {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+.card-symbol {
+    color: var(--accent);
+    margin-top: 9px;
+}
+
+/* PROFILE DETAILS */
+
+#profile-detail {
+    display: none;
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 20px 0 80px;
+}
+
+.back-button {
+    display: inline-block;
+    border: 1px solid var(--line);
+    padding: 9px 17px;
+    background: white;
+    cursor: pointer;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 11px;
+    margin-bottom: 25px;
+    transition: .3s;
+}
+
+.back-button:hover {
+    background: #EDF4F1;
+}
+
+.detail-content {
+    background: white;
+    border: 1px solid var(--line);
+    padding: 30px;
+    text-align: center;
+}
+
+.detail-image {
+    width: 220px;
+    height: 270px;
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+
+.detail-content h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-weight: 500;
+}
+
+.detail-subtitle {
+    color: var(--muted);
+    margin: 8px 0 25px;
+    font-size: 11px;
+}
+
+/* AUDIO PLAYER */
+
+.audio-box {
+    margin: 25px auto;
+    padding: 17px;
+    background: #ffd1d1;
+    border: 1px solid var(--line);
+    max-width: 420px;
+}
+
+.audio-title {
+    color: #04cd6d;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.audio-box audio {
+    width: 100%;
+    height: 38px;
+}
+
+.audio-note {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+/* INFORMATION */
+
+.detail-info {
+    text-align: left;
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+    line-height: 2.2;
+}
+
+.detail-info p {
+    border-bottom: 1px dashed var(--line);
+    padding: 7px 0;
+}
+
+.detail-info strong {
+    color: #8EAE91;
+}
+
+.detail-description {
+    margin-top: 25px;
+    line-height: 2;
+    text-align: left;
+    white-space: pre-line;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 35px 10px;
+    color: var(--muted);
+    font-size: 11px;
+    border-top: 1px solid var(--line);
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    header {
+        padding-top: 45px;
+    }
+
+    .main-gif {
+	display:block;
+        width: 100%;
+    	max-height: 350px;
+    	object-fit: cover;
+    	border-radius: 3px;
+    	-webkit-mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%);
+    	mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%);
+	}
+
+    .description-window {
+        padding: 20px;
+    }
+
+    .floating-gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px 15px;
+    }
+
+    .float-item {
+        max-width: 145px;
+    }
+
+    .float-image {
+        height: 165px;
+    }
+
+    .profiles-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .profile-card {
+        padding: 9px;
+    }
+
+    .profile-card img {
+        height: 165px;
+    }
+
+    .detail-content {
+        padding: 18px;
+    }
+
+    .detail-image {
+        width: 190px;
+        height: 235px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="main-page">
+
+<header>
+    <div class="header-symbol">✧･ﾟ: *✧･ﾟ:*</div>
+    <h1>Vemiis's little archive</h1>
+    <p> > vemiis — группа с визуальным прототипом TWS, а теперь стала чем то куда более личным и глубоким. шесть человек, соединённых не просто общей целью, а настоящей связью — будто судьба бережно свела их на одном пути</p>
+</header>
+
+<div class="container">
+
+<!-- 1. MAIN GIF -->
+
+<section class="gif-section">
+
+    <!-- https://vkvideo.ru/video638900778_456239308 -->
+    <video
+        class="main-gif"
+        src="images/main.mp4"
+	autoplay
+	muted
+	loop
+	playsinline>
+    </video>
+
+    <div class="gif-caption">
+           ⋆｡°✩  добро пожаловать во вселенную вэмис  ✩°｡⋆
+    </div>
+
+</section>
+
+<!-- 2. DESCRIPTION -->
+
+<div class="description-window">
+
+    <h2>About this page ♡</h2>
+
+    <p>В честь годовщины с момента дебюта вэмис мы создали этот сайт. Изнайте больше о группе и пути, который мы прошли за это время!
+    </p>
+
+</div>
+
+<!-- 3. EIGHT FLOATING IMAGES -->
+
+<section class="floating-section">
+
+    <div class="floating-gallery">
+
+        <div class="float-item">
+                        <a class="float-link" href="https://t.me/vemiis_cov/3757?single" target="_blank" rel="noopener noreferrer">my first love song</a>
+        </div>
+
+        <div class="float-item">
+                        <a class="float-link" href="https://t.me/vemiis_cov/2914?single" target="_blank" rel="noopener noreferrer">the first snow</a>
+        </div>
+
+        <div class="float-item">
+                        <a class="float-link" href="https://t.me/vemiis_cov/3179?single" target="_blank" rel="noopener noreferrer">firework</a>
+        </div>
+
+        <div class="float-item">
+                        <a class="float-link" href="https://t.me/vemiis_cov/3355?single" target="_blank" rel="noopener noreferrer">countdown!</a>
+        </div>
+
+        <div class="float-item">
+                        <a class="float-link" href="https://t.me/vemiis_cov/3429?single" target="_blank" rel="noopener noreferrer">rendezvous</a>
+        </div>
+
+        <div class="float-item">
+                        <a class="float-link" href="https://t.me/vemiis_cov/3484?single" target="_blank" rel="noopener noreferrer">gimme gimme</a>
+        </div>
+
+        <div class="float-item">
+                        <a class="float-link" href="https://t.me/vemiis_cov/3617?single" target="_blank" rel="noopener noreferrer">plot twist</a>
+        </div>
+
+        <div class="float-item">
+                        <a class="float-link" href="https://t.me/vemiis_cov/3948?single" target="_blank" rel="noopener noreferrer">you you</a>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- 4. SIX PROFILES -->
+
+<section class="profiles-section" id="profiles">
+
+    <div class="section-title">
+        <h2>Profiles</h2>
+        <span>♡ choose your favorite ♡</span>
+    </div>
+
+    <div class="profiles-grid" id="profiles-grid"></div>
+
+</section>
+
+</div>
+</div>
+
+<!-- 5. PROFILE DETAIL PAGE -->
+
+<section id="profile-detail">
+
+    <button class="back-button" onclick="showProfiles()">
+        &lt; Back to profiles
+    </button>
+
+    <div class="detail-content" id="detail-content"></div>
+
+</section>
+
+<footer>
+    <p>made with love ♡</p>
+    <p>© 2026 Vemiis's little archive</p>
+</footer>
+
+<script>
+
+/* =================================
+   SIX PROFILE SETTINGS
+================================= */
+
+const profiles = [
+
+    {
+        name: "Satoshi",
+        subtitle: "first profile ♡",
+
+        image: "images/profile1.jpg",
+        audio: "audio/profile1.m4a",
+        song: "strong voice",
+
+        age: "21",
+        birthday: "22.02",
+        prototype: "youngjae",
+        mbti: "INTJ",
+
+        description: "дорогие вэмис, поздравляю с годовщиной. Мы прошли огромный путь с момента как выпустили дебютный кавер и я благодарна за время, проведенное вместе. наши пути определенно буду связаны еще долгое время. Люблю вас!"
+    },
+
+    {
+        name: "Asharin",
+        subtitle: "second profile ♡",
+
+        image: "images/profile2.jpg",
+        audio: "audio/profile2.m4a",
+        song: "soft voice",
+
+        age: "18",
+        birthday: "21.11",
+        prototype: "kyungmin",
+        mbti: "ISFJ",
+
+        description: "дорогие вимс, сегодня наша группа празднует свою первую годовщину! за этот год мы проделали огромную путь, чтобы стать теми кем являемся сейчас. вимс, я безумро благодарна вам за всю любовь и поддержку, которые вы дарили на протяжении год. это очень много для нас значит. благодаря вам мы будет продолжать работать и радовать своими каверами.так же отдельно хочу поблагодарить прекрасный участниц вэмис. кэйли, спасибо тебе за возможность находится в этой уже родной группе. ты невероятная девушка: очень сильная, безумно красивая, милая, добрая, смешная, заботливая и талантливая. я очень рада. что знакома с таким человеком. я желаю тебе побыстрее разобраться с учёбой и побольше отдыхать. знай, ты самый лучший лидер, которого я знаю. я вижу как ты печешься о группе. ты вкладываешь в нее душу и это круто. ты никогда никого не упрекала, а всеода шла навстречу. всегда старалась понять и помочь. спасибо за все, кэйличко.макэ, спасибо большое за то, что не даёшь нам потухнуть. ты безумно много делаешь для группы. я это очень ценю. ты очень надежный человек. я бы наверное все что угодго тебе доверила. невероятно красивая, хоть и пытаешься увидеть в себе лишь изъяны. ты исключительно таланлива. я так восхищалась тобой в начале пути вэмис и продолжаю восхищаться. очень люблю твой голос. я очееб рада, что благодаря вэмис имею возможность общаться с таким человечком. гымян, я благодарна тебе за твою отзывчивость и трудолюбие. ты никогда не отказывала в помощи. если берёшься за дело, то всегда выполняешь его на совесть. спасибо за тело и уют, которые ты излучаешь. благодаря тебе в группе становится немного светлее. вы необычайно красивы и милы. не понимаю, как вы вообще от зеркала отходите. а голос просто мед для ушей. гцмяша, оставайся всегда такой светлой и очаровательной!соли, мы познакомились с тобой задолго до существования этой группы, но именно благодаря вэмис снова работаем вместе. спасибо за твою искренность. с тобой так легко и приятно разговаривать. ты никогда не скажешь того, что противоречит твоим мыслям. спасибо за то, что однажды пришла в наш коллектив и продолжаешь трудится на совесть. Сатоши, буквально мама группы. я поражаюсь твоим усердием и терпением. не каждый сможет при таком графике на работе еще уокся уделять группе. большое спасибо тебе за это. твой голос это что-то необычное. я готова молится на твои каверы, клянусь. спасибо. что продолжаешь радовать нас своими вкуснейшими партиями.девочки, я безумно благодарна вам за все. я очень люблю каждую из вас. за этот год вы стали для меня очень важными людьми. я надеюсь мы с вами еще долго будем вместе творить и добьемся еще больших успехов. с праздником, любимые!!"
+    },
+
+    {
+        name: "Kaylee",
+        subtitle: "third profile ♡",
+
+        image: "images/profile3.jpg",
+        audio: "audio/profile3.m4a",
+        song: "bright voice",
+
+        age: "18",
+        birthday: "11.04",
+        prototype: "dohoon",
+        mbti: "ISTP",
+
+        description: "вемис,вы мне как вторая семья. Мне не хватит слов чтобы передать как действительно много для меня значит эта группа. я всегда останусь горда тем, каких людей взяла в эту группу. Поздравляю всех с годовщиной, вемиси!!!!"
+    },
+
+    {
+        name: "Soli",
+        subtitle: "fourth profile ♡",
+
+        image: "images/profile4.jpg",
+        audio: "audio/profile4.mp3",
+        song: "gentle voice",
+
+        age: "17",
+        birthday: "11.01",
+        prototype: "shinyu",
+        mbti: "ISFJ",
+
+        description: "мои заи вемисиси я с вами уже почти год вместе, и это мое рекордное нахождение в группе. мне с вами пепец как комфортно всегда, я вас очен люблюююю вемис тугезер форевер"
+    },
+
+    {
+        name: "Geumyang",
+        subtitle: "fifth profile ♡",
+
+        image: "images/profile5.jpg",
+        audio: "audio/profile5.m4a",
+        song: "cute voice",
+
+        age: "16",
+        birthday: "21.12",
+        prototype: "jihoon",
+        mbti: "ESTP",
+
+        description: "я безумно благодарна девочкам за все время, проведенное вместе. этот год не был простым, но я считаю, что мы проделали достойную работу, несмотря на отсутствие заметных результатов хаха. во всяком случае, спетые в сами каверы для меня драгоценны. любовь к веммис безгранична."
+    },
+
+    {
+        name: "Make",
+        subtitle: "sixth profile ♡",
+
+        image: "images/profile6.jpg",
+        audio: "audio/profile6.m4a",
+        song: "icy voice",
+
+        age: "14",
+        birthday: "27.04",
+        prototype: "hanjin",
+        mbti: "INTP",
+
+        description: "мои дорогие вэмис, поздравляю вас с нашим первым большим общим праздником — с нашей первой годовщиной!сейчас мне трудно представить свою жизнь без вас. за это время вы стали, возможно, не самой большой, но однозначно одной из самых важных частичек меня. вместе с вами я, не побоюсь этого слова, очень выросла — и в плане кавермейкинга, и как личность. вы для меня словно старшие сестрички, у которых я беру понемногу от каждой.сатоша, моя тру старшая сестрёнка, твин и соулмейт, спасибо большое за то, что мы с тобой вообще дружим. я невероятно рада, что мы нашли общий язык и по сей день так близко и часто общаемся. я не всегда умею выражать эмоции и чувства словами, но для меня ты всегда будешь больше, чем просто \"знакомая из интернета\". безумно жду нашей следующей встречи!я надеюсь, что наша дружба, несмотря на разницу в возрасте, будет очень крепкой и долгой. хочу, чтобы ты знала : я никогда о тебе не забываю, всегда буду тебе рада и в любой момент готова разделить с тобой и грусть, и радость. кели, спасибо тебе огромное за вэмис. я счастлива, что из всех твоих групп я попала именно в эту и что мы действительно стали тем самым коллективом, который не распался через пару месяцев.соляша моя тру сонхун, спасибо за твои шутки и рандомные сообщения в чате. ты всегда знаешь, как разрядить обстановку и поднять настроение. думаю, после общения с тобой мой день почти всегда становится лучше. я очень рада, что мы с тобой в последнее время немного больше сблизились и чаще общаемся.аша, зая, я с уверенностью могу сказать, что ты — душа вэмис. ты самая нежная, мудрая и добрая из всех моих знакомых. пожалуйста, всегда оставайся такой же. спасибо за поддержку, за наши смаллтолки и за помощь с гармониями.гымяня, наша котявочная, огромное спасибо за твои, не побоюсь этого слова, гениальнейшие идеи и лоры. я безумно влюблена в твою манеру общения — не знаю, как это описать точнее, но ты невероятно интересная личность.девочки, мои дорогие, не знаю, сколько всего нам ещё предстоит пройти, но хочу взять с вас обещание: давайте всегда будем вместе. сейчас вэмис — это настоящая семья, и потеря любого из нас стала бы огромной печалью. я так рада, что являюсь частью группы, о которой раньше могла только мечтать. vemiis is always 6. happy our 1st anniversary!!!"
+    }
+
+];
+
+/* =================================
+   CREATE PROFILE CARDS
+================================= */
+
+const grid = document.getElementById("profiles-grid");
+
+console.log("profiles-grid element:", grid);
+console.log("profiles array:", profiles);
+
+profiles.forEach((profile, index) => {
+
+    const card = document.createElement("div");
+
+    card.className = "profile-card";
+
+    card.innerHTML = `
+        <img src="${profile.image}" alt="${profile.name}">
+
+        <h3>${profile.name}</h3>
+
+        <p>${profile.subtitle}</p>
+
+        <div class="card-symbol">♡</div>
+    `;
+
+    card.onclick = () => openProfile(index);
+
+    grid.appendChild(card);
+
+});
+
+/* =================================
+   OPEN PROFILE
+================================= */
+
+function openProfile(index) {
+
+    const profile = profiles[index];
+
+    document.getElementById("main-page").style.display = "none";
+
+    const detail = document.getElementById("profile-detail");
+
+    detail.style.display = "block";
+
+    document.getElementById("detail-content").innerHTML = `
+
+        <img
+            class="detail-image"
+            src="${profile.image}"
+            alt="${profile.name}"
+        >
+
+        <h2>${profile.name}</h2>
+
+        <p class="detail-subtitle">
+            ${profile.subtitle}
+        </p>
+
+        <!-- AUDIO PLAYER -->
+
+        <div class="audio-box">
+
+            <div class="audio-title">
+                ♪ ${profile.song}
+            </div>
+
+            <audio controls preload="none">
+                <source src="${profile.audio}">
+                Your browser does not support audio.
+            </audio>
+
+            <div class="audio-note">
+                listen while exploring the profile ♡
+            </div>
+
+        </div>
+
+        <!-- PROFILE INFORMATION -->
+
+        <div class="detail-info">
+
+            <p><strong>Age:</strong> ${profile.age}</p>
+
+            <p><strong>Birthday:</strong> ${profile.birthday}</p>
+
+            <p><strong>Prototype:</strong> ${profile.prototype}</p>
+
+            <p><strong>MBTI:</strong> ${profile.mbti}</p>
+
+        </div>
+
+        <div class="detail-description">
+            ${profile.description}
+        </div>
+
+    `;
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+/* =================================
+   BACK TO MAIN PAGE
+================================= */
+
+function showProfiles() {
+
+    // Stop the current audio before leaving the profile
+    document.querySelectorAll("#detail-content audio").forEach(audio => {
+        audio.pause();
+    });
+
+    document.getElementById("profile-detail").style.display = "none";
+
+    document.getElementById("main-page").style.display = "block";
+
+    document.getElementById("profiles").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+</script>
+
+</body>
+</html>
